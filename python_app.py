@@ -29,11 +29,11 @@ logging.basicConfig(
     format='%(asctime)s %(levelname)s: %(message)s'
 )
 
-# Azure Storage configuration
-STORAGE_ACCOUNT = "stpocomar01"  # Azure Storage account name
-CONTAINER = "sftp"               # Blob container name
-PREFIX = "inbound/"              # Only process blobs with this prefix
-DEST_DIR = "/media/share1"       # Local destination directory for downloads
+# Azure Storage configuration (replace with your values)
+STORAGE_ACCOUNT = "<your_storage_account>"  # Azure Storage account name
+CONTAINER = "<your_container>"              # Blob container name
+PREFIX = "<your_prefix>/"                   # Only process blobs with this prefix
+DEST_DIR = "<your_destination_dir>"         # Local destination directory for downloads
 
 # Create credential that uses system-assigned managed identity
 credential = ManagedIdentityCredential()
@@ -56,7 +56,7 @@ if count == 0:
     sys.exit(0)
 else:
     logging.info(f"Found {count} blob(s) under {CONTAINER}/{PREFIX}!")
-    # Ensure destination directory exists
+    # Check if destination directory exists, otherwise exit with error because it is a mounted patgh that should be available
     if not os.path.isdir(DEST_DIR):
         logging.error(f"Destination directory does not exist: {DEST_DIR}!")
         sys.exit(1)
